@@ -1,0 +1,8 @@
+pandas
+openpyxl
+numpy
+PyQt5
+pyodbc
+pywin32
+psycopg2-binary
+sqlalchemy
