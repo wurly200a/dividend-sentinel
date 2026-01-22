@@ -11,6 +11,7 @@ from collections import OrderedDict
 from io import StringIO
 from pathlib import Path
 from datetime import datetime
+from typing import Optional
 
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
@@ -641,10 +642,10 @@ class FolderArea(QLabel):
         self,
         title: str,
         subtitle: str = "",
-        accept_exts: list | None = None,
+        accept_exts: Optional[list] = None,
         min_height: int = 120,
-        unique_id: str | None = None,
-        default_start_directory: str | None = None,
+        unique_id: Optional[str] = None,
+        default_start_directory: Optional[str] = None,
         parent=None,
     ):
         super().__init__(parent)
@@ -902,7 +903,7 @@ class DropdownInputArea(QWidget):
 
         # If a value is set before options are loaded (e.g., cross-tab sync),
         # keep it and apply once options are available.
-        self._pending_value: str | None = None
+        self._pending_value: Optional[str] = None
 
         # Optional: right-click context menu action (configured by meta.json)
         self._context_menu_label = None
@@ -1060,7 +1061,7 @@ class RadioInputArea(QWidget):
         self,
         title: str,
         subtitle: str = "",
-        options: list | None = None,
+        options: Optional[list] = None,
         *,
         min_height: int = 60,
         parent=None,
@@ -1128,7 +1129,7 @@ class RadioInputArea(QWidget):
         self._buttons_by_label.clear()
 
         # build
-        first_button: QRadioButton | None = None
+        first_button: Optional[QRadioButton] = None
         for opt in self.options:
             label = str(opt)
             btn = QRadioButton(label)
@@ -1191,7 +1192,7 @@ class TreeInputArea(QWidget):
     }
     """
 
-    def __init__(self, title: str, subtitle: str = "", items: list | None = None, *, expand_all: bool = True, parent=None):
+    def __init__(self, title: str, subtitle: str = "", items: Optional[list] = None, *, expand_all: bool = True, parent=None):
         super().__init__(parent)
         self._items = items or []
 
@@ -1489,7 +1490,7 @@ class TabContent(QWidget):
         self._init_ui()
 
     @staticmethod
-    def _datetime_default_value_for_dropdown_name(name: str, now: datetime | None = None) -> str | None:
+    def _datetime_default_value_for_dropdown_name(name: str, now: Optional[datetime] = None) -> Optional[str]:
         """meta.json の input.name に応じて、現在日時から dropdown の初期値を計算する。
 
         対象:
@@ -2803,7 +2804,7 @@ class MainWindow(QMainWindow):
         self._setup_dropdown_sync_from_meta()
 
 
-    def _find_dropdown_by_name(self, tab_content: "TabContent", *, name: str) -> "DropdownInputArea" | None:
+    def _find_dropdown_by_name(self, tab_content: "TabContent", *, name: str) -> Optional["DropdownInputArea"]:
         """TabContent 内から name で dropdown を探す（input番号に依存しない）。
 
         Parameters
@@ -2816,7 +2817,7 @@ class MainWindow(QMainWindow):
 
         Returns
         -------
-        DropdownInputArea | None
+        Optional[DropdownInputArea]
             該当する dropdown が見つかった場合はその `DropdownInputArea` を返す。
             見つからない場合やエラーが発生した場合は `None` を返す。
         """
@@ -2950,7 +2951,7 @@ class MainWindow(QMainWindow):
         if not src_dds:
             return
 
-        def _sync(_idx: int | None = None) -> None:
+        def _sync(_idx: Optional[int] = None) -> None:
             _ = _idx
             for name, src_dd in src_dds:
                 try:
