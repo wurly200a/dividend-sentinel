@@ -212,14 +212,7 @@ def check_required_packages():
     """
     # 必要なパッケージリスト（requirements.txtの内容を直接記述）
     REQUIRED_PACKAGES = [
-        ('pandas', 'pandas'),
-        ('openpyxl', 'openpyxl'),
-        ('numpy', 'numpy'),
         ('PyQt5', 'PyQt5'),
-        ('pyodbc', 'pyodbc'),
-        ('win32com', 'pywin32'),  # pywin32はwin32comとしてimport
-        ('psycopg2', 'psycopg2-binary'),  # psycopg2-binaryはpsycopg2としてimport
-        ('sqlalchemy', 'sqlalchemy'),
     ]
     
     missing_packages = []
